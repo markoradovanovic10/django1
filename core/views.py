@@ -1,9 +1,70 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import render
-
+products = {
+        "MacBook Air 2025": {
+            "price": 1800,
+            "description": "Apple MacBook Air 2025 with M4 chip"
+        },
+        "Dell XPS 15": {
+            "price": 1700,
+            "description": "Dell XPS 15 laptop with Intel Core Ultra processor"
+        },
+        "Lenovo ThinkPad X1 Carbon": {
+            "price": 1900,
+            "description": "Business laptop with lightweight carbon fiber design"
+        },
+        "HP Spectre x360": {
+            "price": 1600,
+            "description": "Convertible 2-in-1 laptop with touchscreen display"
+        },
+        "ASUS ROG Zephyrus G16": {
+            "price": 2200,
+            "description": "High-performance gaming laptop"
+        },
+        "Acer Swift Go 14": {
+            "price": 950,
+            "description": "Portable ultrabook for everyday productivity"
+        },
+        "Microsoft Surface Laptop 7": {
+            "price": 1500,
+            "description": "Premium Windows laptop with AI features"
+        },
+        "Samsung Galaxy Book5 Pro": {
+            "price": 1400,
+            "description": "Thin and light laptop with AMOLED display"
+        },
+        "Razer Blade 16": {
+            "price": 2800,
+            "description": "Gaming and content creation laptop"
+        },
+        "Framework Laptop 13": {
+            "price": 1200,
+            "description": "Modular and repairable laptop"
+        }
+    }
 def home(request):
-    return render(request, 'index.html')
+
+    context = {
+        "products": products
+    }
+    return render(request, 'index.html', context)
 
 def about(request):
-    return HttpResponse("<h1>About Page</h1>")
+    return HttpResponse("Error happen while serving this page", status=404)
 
+def product(request, name):
+
+    productsa = products.get(name)
+    if name not in products:
+        return HttpResponseNotFound(f'Product {name} ne postoji')
+
+    context = {
+        "product": productsa
+    }
+
+    return render(request, 'product.html', context)
+
+
+
+def user(request,userID):
+    return HttpResponse(f'Ovo je koristnik {userID}', status=200)

@@ -1,2 +1,9 @@
-<h1>Hello World</h1>
-<h1>This is first index page</h1>
+<div>
+    {% for name, product in products.items %}
+        <div>
+            <p>{{ name }}</p>
+            <small>{{ product.description }}</small>
+            <p>${{ product.price }}</p>
+        </div>
+    {% endfor %}
+</div>
