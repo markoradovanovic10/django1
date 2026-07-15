@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add product</title>
+</head>
+<body>
+<form method="post" action="/admin/proizvodi/save">
+
+    {% csrf_token %}
+    <input name="title" type="text" placeholder="Unesite ime proizvoda">
+    <input name="price" type="text" placeholder="Unesite cenu proizvoda">
+    <textarea name="description" placeholder="Unesite opis proizvoda"></textarea>
+    <button>Napravi proizvod</button>
+
+</form>
+</body>
+</html>

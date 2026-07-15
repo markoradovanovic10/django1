@@ -20,10 +20,14 @@ from core.views import home
 from core.views import about
 from core.views import product
 from core.views import user
+from core.views import prodcut_create
+from core.views import save_products
 
 urlpatterns = [
     path('', home),
     path('about/', about),
     path('proizvod/product.html/<str:name>', product),
-    path('korisnik/<int:id>', user)
+    path('korisnik/<int:id>', user),
+    path('admin/proizvodi/create', prodcut_create),
+    path('admin/proizvodi/save', save_products)
 ]
