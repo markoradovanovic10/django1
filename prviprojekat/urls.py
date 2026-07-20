@@ -16,12 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from core.views import home
-from core.views import about
-from core.views import product
-from core.views import user
-from core.views import prodcut_create
-from core.views import save_products
+from core.views.general import home
+from core.views.general import about
+from core.views.user import user
+
+from core.views.product import prodcut_create
+from core.views.product import save_products
+from core.views.product import product
+
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('', home),
@@ -29,5 +32,8 @@ urlpatterns = [
     path('proizvod/product.html/<str:name>', product),
     path('korisnik/<int:id>', user),
     path('admin/proizvodi/create', prodcut_create),
-    path('admin/proizvodi/save', save_products)
+    path('admin/proizvodi/save', save_products),
+
+    path('login/', auth_views.LoginView.as_view(template_name="auth/login.html", next_page="/")),
+    path('logout/', auth_views.LogoutView.as_view(next_page='/')),
 ]
