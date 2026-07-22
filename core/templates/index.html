@@ -6,8 +6,15 @@
             <p>${{ product.price }}</p>
         </div>
     {% endfor %}
-<form method="POST" action="/logout/">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
+{% if user.is_authenticated %}
+    <p>Hello {{ user.username }}</p>
+    <form method="POST" action="{% url 'logout_action' %}" }>
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+{% else %}
+    <a href="{% url 'login_page' %}">Login</a>
+
+{% endif %}
+
 </div>

@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseNotAllowed, Http404
 from django.shortcuts import render
 from ..models import Product
@@ -9,11 +10,11 @@ def product(request, name):
         return HttpResponseNotFound("Product does not exist")
 
     return render(request, 'product.html', context={'product': product})
-
+@login_required
 def prodcut_create(request):
     return render(request, 'product_create.html')
 
-
+@login_required
 def save_products(request):
     if request.method != "POST":
         return HttpResponseNotAllowed("This method is not allowed")

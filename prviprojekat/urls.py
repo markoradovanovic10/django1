@@ -34,6 +34,8 @@ urlpatterns = [
     path('admin/proizvodi/create', prodcut_create),
     path('admin/proizvodi/save', save_products),
 
-    path('login/', auth_views.LoginView.as_view(template_name="auth/login.html", next_page="/")),
-    path('logout/', auth_views.LogoutView.as_view(next_page='/')),
+    path('login/', auth_views.LoginView.as_view(template_name="auth/login.html", next_page="/"), name='login_page'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout_action'),
+
+    path('admin/', admin.site.urls),
 ]
