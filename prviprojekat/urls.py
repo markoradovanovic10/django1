@@ -14,6 +14,10 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
+from django.conf import settings
+from django.urls import re_path
+from django.views.static import serve
 from django.contrib import admin
 from django.urls import path
 from core.views.general import home
@@ -29,7 +33,7 @@ from django.contrib.auth import views as auth_views
 urlpatterns = [
     path('', home),
     path('about/', about),
-    path('proizvod/product.html/<str:name>', product),
+    path('proizvod/product.html/<str:name>', product, name="product_page"),
     path('korisnik/<int:id>', user),
     path('admin/proizvodi/create', prodcut_create),
     path('admin/proizvodi/save', save_products),
@@ -38,4 +42,8 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout_action'),
 
     path('admin/', admin.site.urls),
+
+    re_path(r'media/(?P<path>.*)$', serve, {
+        'document_root': settings.MEDIA_ROOT
+    }),
 ]
