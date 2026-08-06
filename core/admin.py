@@ -1,8 +1,10 @@
 from tkinter.constants import YES
 
 from django.contrib import admin
+
 from .models import Product
 from .models import Cetegories
+from .models import ProductImage
 from django.utils.html import format_html
 from PIL import Image
 
@@ -23,3 +25,4 @@ class ProductAdmin(admin.ModelAdmin):
 # Register your models here.
 admin.site.register(Product, ProductAdmin)
 admin.site.register(Cetegories)
+admin.site.register(ProductImage)
