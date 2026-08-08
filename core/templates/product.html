@@ -13,5 +13,7 @@
         <img width="150px" src="{{ img.image.url }}">
     {% endfor %}
 
+    <a href="{% url 'add_to_cart' product.id %}">Dodaj u korupu</a>
+
 
 {% endblock %}

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Shoping cart
+{% endblock %}
+
+{% block content %}
+    {% if items %}
+        {% for item in items %}
+            <div>
+                <h2>{{item.product}}</h2>
+                <p>Price: {{ item.price }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Total price: {{ item.total_price }}</p>
+                <a href="{% url 'cart_delete' item.product_id %}">Obrisi</a>
+            </div>
+        {% endfor %}
+
+        <p>Total cart: {{ total_cart}}</p>
+
+    {% endif %}
+{% endblock %}

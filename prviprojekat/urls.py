@@ -30,6 +30,8 @@ from core.views.product import product
 
 from django.contrib.auth import views as auth_views
 
+from views.shopping_cart import add_to_cart, show_cart, delete_from_cart
+
 urlpatterns = [
     path('', home),
     path('about/', about),
@@ -42,6 +44,9 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout_action'),
 
     path('admin/', admin.site.urls),
+    path('cart/add/<int:product_id>', add_to_cart, name="add_to_cart"),
+    path('cart/show', show_cart, name='cart_details'),
+    path('cart/delete/<int:product_id>', delete_from_cart, name='cart_delete'),
 
     re_path(r'media/(?P<path>.*)$', serve, {
         'document_root': settings.MEDIA_ROOT
