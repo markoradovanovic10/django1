@@ -1,4 +1,6 @@
 from io import BytesIO
+
+from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.db import models
@@ -62,3 +64,21 @@ class ProductImage(models.Model):
     def __str__(self):
         return f"Image for {self.product.title}"
 
+
+class Order(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    full_name = models.CharField(max_length=128, validators=[MinLengthValidator(3)])
+    country = models.CharField(max_length=32, validators=[MinLengthValidator(3)])
+    city = models.CharField(max_length=32, validators=[MinLengthValidator(3)])
+    postal_code = models.CharField(max_length=32, validators=[MinLengthValidator(3)])
+    phone = models.CharField(max_length=32, validators=[MinLengthValidator(3)])
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"order #{self.id}"
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quantity = models.IntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)

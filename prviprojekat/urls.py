@@ -30,10 +30,10 @@ from core.views.product import product
 
 from django.contrib.auth import views as auth_views
 
-from views.shopping_cart import add_to_cart, show_cart, delete_from_cart
+from core.views.shopping_cart import add_to_cart, show_cart, delete_from_cart, show_order_form, finish_order
 
 urlpatterns = [
-    path('', home),
+    path('', home, name='home_page'),
     path('about/', about),
     path('proizvod/product.html/<str:name>', product, name="product_page"),
     path('korisnik/<int:id>', user),
@@ -47,6 +47,8 @@ urlpatterns = [
     path('cart/add/<int:product_id>', add_to_cart, name="add_to_cart"),
     path('cart/show', show_cart, name='cart_details'),
     path('cart/delete/<int:product_id>', delete_from_cart, name='cart_delete'),
+    path('cart/show-order-form', show_order_form, name='show_order_form'),
+    path('cart/order/finish', finish_order, name='finish_order'),
 
     re_path(r'media/(?P<path>.*)$', serve, {
         'document_root': settings.MEDIA_ROOT

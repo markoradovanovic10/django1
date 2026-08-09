@@ -1,12 +1,17 @@
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseNotAllowed, Http404
-from django.shortcuts import render, redirect
-from core.models import Product
+from django.shortcuts import render, redirect, get_object_or_404
+from core.models import Product, Order, OrderItem
+from core.forms.OrderForm import OrderForm
 
 
+@login_required
 def add_to_cart(request, product_id):
     cart=request.session.get('shopping_cart', {})
 
     product_id = str(product_id)
+
+    get_object_or_404(Product, id=int(product_id))
     if product_id in cart:
         cart[product_id] += 1
     else:
@@ -17,7 +22,7 @@ def add_to_cart(request, product_id):
     request.session.modified = True
 
     return redirect('cart_details')
-
+@login_required
 def show_cart(request):
     cart = request.session.get('shopping_cart', {})
 
@@ -41,7 +46,7 @@ def show_cart(request):
         'items': items,
         'total_cart': total_cart
     })
-
+@login_required
 def delete_from_cart(request, product_id):
     cart = request.session.get('shopping_cart', {})
     product_id = str(product_id)
@@ -52,4 +57,47 @@ def delete_from_cart(request, product_id):
     request.session['shopping_cart'] = cart
     request.session.modified = True
     return redirect('cart_details')
+@login_required()
+def show_order_form(request):
+    order_form = OrderForm()
+    return render(request, 'order_form.html', {'order_form': order_form})
 
+@login_required()
+def finish_order(request):
+    cart = request.session.get('shopping_cart', {})
+
+    if not cart or request.method != 'POST':
+        return redirect('cart_details')
+
+    order_form = OrderForm(request.POST)
+    if not order_form.is_valid():
+        return redirect('show_order_form')
+
+    full_name = request.POST.get("full_name")
+    country = request.POST.get("country")
+    city = request.POST.get("city")
+    postal_code = request.POST.get("postal_code")
+    phone = request.POST.get("phone")
+
+    order = Order.objects.create(
+        user=request.user,
+        full_name=full_name,
+        country=country,
+        city=city,
+        postal_code=postal_code,
+        phone=phone,
+    )
+
+    for product_id, quantity in cart.items():
+        product = Product.objects.get(id=int(product_id))
+        OrderItem.objects.create(
+            order=order,
+            product_id=product_id,
+            quantity=quantity,
+            price=quantity * product.price,
+        )
+
+    request.session['shopping_cart'] = {}
+    request.session.modified = True
+
+    return redirect('home_page')

@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Order form
+{% endblock %}
+
+{% block content %}
+    <form method="POST", action="{% url 'finish_order' %}">
+        {% csrf_token %}
+        <h2>User Information</h2>
+
+            {{ order_form.as_p }}
+
+        <button type="submit">Submit</button>
+    </form>
+{% endblock %}
