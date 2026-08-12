@@ -22,7 +22,7 @@ from django.contrib import admin
 from django.urls import path
 from core.views.general import home
 from core.views.general import about
-from core.views.user import user
+from core.views.user import user, register, register_user, user_profile, update_profile
 
 from core.views.product import prodcut_create
 from core.views.product import save_products
@@ -30,8 +30,7 @@ from core.views.product import product
 
 from django.contrib.auth import views as auth_views
 
-from core.views.shopping_cart import add_to_cart, show_cart, delete_from_cart, show_order_form, finish_order
-
+from core.views.shopping_cart import add_to_cart, show_cart, delete_from_cart, show_order_form, finish_order, show_order
 urlpatterns = [
     path('', home, name='home_page'),
     path('about/', about),
@@ -49,6 +48,11 @@ urlpatterns = [
     path('cart/delete/<int:product_id>', delete_from_cart, name='cart_delete'),
     path('cart/show-order-form', show_order_form, name='show_order_form'),
     path('cart/order/finish', finish_order, name='finish_order'),
+    path('register/', register, name='register_page'),
+    path('register/save', register_user, name='register_user'),
+    path('user/', user_profile, name='user_profile'),
+    path('user/update_user', update_profile, name='update_profile'),
+    path('order/<int:order_id>', show_order, name='show_order'),
 
     re_path(r'media/(?P<path>.*)$', serve, {
         'document_root': settings.MEDIA_ROOT

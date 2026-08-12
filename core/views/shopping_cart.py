@@ -101,3 +101,20 @@ def finish_order(request):
     request.session.modified = True
 
     return redirect('home_page')
+
+
+
+
+def show_order(request, order_id):
+    order = Order.objects.get(id=order_id)
+    order_items = OrderItem.objects.filter(order_id=order_id)
+
+    for item in order_items:
+        item.product_title = Product.objects.get(id=item.product_id).title
+
+    return render(request, 'show_order.html', {
+        'order': order,
+        'order_items': order_items,
+    })
+
+

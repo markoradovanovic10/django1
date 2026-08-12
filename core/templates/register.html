@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    User create
+{% endblock %}
+
+{% block content %}
+    <form method="POST", action="{% url 'register_user' %}">
+        {% csrf_token %}
+        <h2>User Information</h2>
+
+            {{ register_form.as_p }}
+
+        <button type="submit">Submit</button>
+    </form>
+{% endblock %}

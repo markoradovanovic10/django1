@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    User profila {{ user.username }}
+{% endblock %}
+
+{% block content %}
+<h1>Porudžbina #{{ order.id }}</h1>
+
+<p>Ime: {{ order.full_name }}</p>
+<p>Država: {{ order.country }}</p>
+<p>Grad: {{ order.city }}</p>
+<p>Telefon: {{ order.phone }}</p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Proizvod</th>
+            <th>Količina</th>
+            <th>Cena</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in order_items %}
+        <tr>
+            <td>{{ item.product_title}}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }} RSD</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

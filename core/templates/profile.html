@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    User profila {{ user.username }}
+{% endblock %}
+
+{% block content %}
+    <div >
+    <form action="{% url 'update_profile' %}" method="post">
+    {% csrf_token %}
+      <label for="user">User name:</label><br>
+      <input type="text" id="user" name="user" value="{{ user.username }}" readonly><br>
+      <label for="first_name">Name:</label><br>
+      <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}"><br>
+        <label for="last_name">Last name:</label><br>
+      <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}"><br>
+        <label for="email">Email:</label><br>
+      <input type="text" id="email" name="email" value="{{ user.email}}"><br>
+    <input type="submit" value="Update profile">
+    </form>
+    </div>
+    <div>
+            <form method="POST" action="{% url 'logout_action' %}" }>
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+            </form>
+    </div>
+    <table>
+      <tr>
+        <th>Full name</th>
+        <th>Country</th>
+        <th>City</th>
+          <th>Postal code</th>
+          <th>Phone</th>
+          <th>Created at</th>
+          <th>Check order</th>
+      </tr>
+        {% for order in orders %}
+          <tr>
+            <td>{{ order.full_name }}</td>
+            <td>{{ order.country }}</td>
+            <td>{{ order.city }}</td>
+              <td>{{ order.postal_code }}</td>
+            <td>{{ order.phone }}</td>
+            <td>{{ order.created_at }}</td>
+            <td><a href="{% url 'show_order' order.id %}"> Order: {{ order.id }}</a></td>
+          </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

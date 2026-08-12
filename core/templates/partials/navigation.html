@@ -1,5 +1,54 @@
+<header class="navbar">
+        <div class="navbar__container">
+            <a href="#" class="navbar__brand">Chroma</a>
 
-<nav>
-    <a>Login</a>
-    <a>Register</a>
-</nav>
+            <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+
+            <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="{% url 'home_page' %}" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="#" class="navbar__link">Products</a></li>
+                    <li class="navbar__item"><a href="#" class="navbar__link">Showcase</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="navbar__item navbar__item--cta">
+                                <a href="{% url 'user_profile' %}" class="navbar__link navbar__link--cta">{{ user.username }}</a>
+                        </li>
+                        <li class="navbar__item"><a href="{% url 'cart_details' %}" class="navbar__link">Korpa ({{ cart_items_number }})</a></li>
+                    {% else %}
+                        <li class="navbar__item navbar__item--cta">
+                        <a href="{% url 'register_page' %}" class="navbar__link navbar__link--cta">Sign Up</a>
+                        </li>
+                        <li class="navbar__item navbar__item--cta">
+                        <a href="{% url 'login_page' %}" class="navbar__link navbar__link--cta">Log In</a>
+                        </li>
+                    {% endif %}
+
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+{#    <main class="content">#}
+{#        <h1>Gradient Navbar Example</h1>#}
+{#        <p>This navbar features a subtly animated gradient background and a high-contrast CTA.</p>#}
+{#    </main>#}
+{#    #}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbarMenu = document.getElementById('navbarMenu');
+
+            if (navbarToggle && navbarMenu) {
+                navbarToggle.addEventListener('click', function () {
+                    navbarToggle.classList.toggle('is-active');
+                    navbarMenu.classList.toggle('is-active');
+
+                    const isExpanded = navbarMenu.classList.contains('is-active');
+                    navbarToggle.setAttribute('aria-expanded', isExpanded);
+                });
+            }
+        });
+    </script>
